@@ -1,3 +1,5 @@
+// KUAGBEDZI EDUDZI KOFI 22494664
+// ASSIGNMENT 1
 public class CommissionEmployee extends Employee {
 
     private double salesTotal;
