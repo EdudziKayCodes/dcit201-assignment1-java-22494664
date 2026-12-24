@@ -1,0 +1,177 @@
+# DCIT 201 Assignment 1 (Java)
+
+**Name:** KUAGBEDZI EDUDZI KOFI  
+**Student ID:** 22494664  
+**Repository:** https://github.com/edudzikayCodes/dcit201-assignment1-java-22494664
+
+## Question 1: Encapsulation
+
+### How to run
+
+```bash
+cd q1-encapsulation
+javac *.java
+java WalletTest
+```
+
+### Output
+
+```text
+Deposit 10000: true
+Deposit -50: false
+Withdraw with wrong PIN: false
+Withdraw 500: true
+Transfer 300 to Kofi: true
+Transfer to null: false
+Transfer to self: false
+Kofi withdraws more than balance: false
+Withdraw 4500 (breaks daily limit): false
+Change PIN with wrong old PIN: false
+Change PIN to 12ab: false
+Change PIN to 5678: true
+Old PIN after change: false
+New PIN after change: true
+Caught: Phone number must be 10 digits starting with 0
+Caught: PIN must be exactly 4 digits
+Phone: 024****567
+Transactions: Ama 4, Kofi 1
+Ama Mensah (024****567): GHS 9190.00
+Kofi Boateng (020****543): GHS 300.00
+```
+
+### Explanation
+
+There is no `setBalance()` because the balance should only change through `deposit`, `withdraw` and `transfer`, which check the rules. A setter would let any code skip those checks. There is no `getPin()` because no other class needs to know the PIN. Methods receive a PIN and compare it inside the class.
+
+If `balance` were public, any code could write `wallet.balance = 1000000;` or make it negative, with no PIN, daily limit or transaction count.
+
+## Question 2: Inheritance
+
+### How to run
+
+```bash
+cd q2-inheritance
+javac *.java
+java VehicleTest
+```
+
+### Output
+
+```text
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Circle
+Fare for 20 km: GHS 19.00
+Reg: GT-5678-23 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 42.00
+Reg: GW-2222-22 | Capacity: 4 | A/C: No
+Fare for 20 km: GHS 35.00
+Reg: AS-9012-24 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 50.00
+Reg: GE-3456-25 | Capacity: 30 | Company: VIP Transport | Wi-Fi: Yes
+Fare for 20 km: GHS 75.00
+```
+
+### Class hierarchy
+
+```text
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+### The `final` method
+
+Compiler error after overriding `getRegistrationNumber()` in `Taxi`:
+
+```text
+Taxi.java:22: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() { return "X"; }
+                  ^
+  overridden method is final
+1 error
+```
+
+`getRegistrationNumber()` is declared `final` in `Vehicle`, so no subclass may override it. This guarantees every vehicle reports its registration number the same way.
+
+## Question 3: Polymorphism
+
+### How to run
+
+```bash
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Output
+
+```text
+S001 | Akosua Owusu | Salaried | GHS 4500.00
+H001 | Yaw Asante | Hourly | GHS 3500.00
+C001 | Efua Darko | Commission | GHS 3500.00
+I001 | Kwame Ofori | Intern | GHS 1200.00
+Total payroll: GHS 12700.00
+Default bonus (10%): GHS 450.00
+Bonus at 15%: GHS 675.00
+Akosua Owusu is on a fixed amount
+Yaw Asante worked 170.0 hours
+Efua Darko sold GHS 30000.00
+Kwame Ofori is on a fixed amount
+H002 | Adjoa Sam | Hourly | GHS 2000.00
+```
+
+### Explanation
+
+**Compile-time polymorphism** is the overloading of `Payroll.calculateBonus`. The compiler picks the version from the arguments.
+
+**Run-time polymorphism** is the overriding of `calculatePay()` and `getRole()`. It is used when `toString()` and `totalPayroll()` call them.
+
+The array type `Employee[]` only limits which methods can be called. Each element is still an `HourlyEmployee`, `Intern` and so on, and Java chooses the overridden method from the object's actual class while the program runs.
+
+## Question 4: Abstraction
+
+### How to run
+
+```bash
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+
+```text
+SMS to 0241234567: Lab is at 2pm. (GHS 0.05)
+SMS to 0209876543: Reminder: Reminder: Reminder: ... (GHS 0.10)
+FAILED: invalid SMS recipient: 12345
+Email to ama@st.ug.edu.gh: Your assignment results are no... (GHS 0.00)
+FAILED: invalid Email recipient: ama.mensah@gmail
+Push to tok_abc12345: Class cancelled. (GHS 0.00)
+FAILED: invalid Push recipient: tok_1
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-15 09:00
+SMS to 0209876543 scheduled for 2027-01-15 09:00
+Email to ama@st.ug.edu.gh scheduled for 2027-01-15 09:00
+```
+
+### Why `Notification` cannot be instantiated
+
+Compiler error after adding `new Notification("a", "b")` to `main`:
+
+```text
+NotificationTest.java:5: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("a", "b");
+                         ^
+1 error
+```
+
+`Notification` is abstract: it has methods with no body (`getChannel`, `isValidRecipient`, `getCost`), so Java will not create an object of it.
+
+### Abstract class vs interface
+
+`Notification` is an abstract class because all channels share state (recipient and message) and code (`send()`). `Schedulable` is an interface because it is only an ability that some channels have. A class can extend just one class but can also implement interfaces, and `PushNotification` simply leaves it out.
+
+## AI use
+
+I used an AI tool to help explain the concepts to me further and to break down the instructions so I could understand them.
